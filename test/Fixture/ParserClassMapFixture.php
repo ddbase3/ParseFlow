@@ -36,6 +36,22 @@ final class ParserClassMapFixture implements IClassMap {
 	public function instantiateWith(string $class, array $arguments = []) { return null; }
 	public function generate($regenerate = false): void {}
 	public function getApps() { return ['ParseFlow']; }
+
+	public function getInterfaces(): array {
+		return [IParser::class];
+	}
+
+	public function getClassesByInterface(string $interface): array {
+		if ($interface !== IParser::class) return [];
+
+		$classes = [];
+		foreach ($this->parsers as $parser) {
+			$classes[] = $parser::class;
+		}
+
+		return array_values(array_unique($classes));
+	}
+
 	public function &getInstances(array $criteria = []) {
 		$this->discoveryCount++;
 		$instances = array_values($this->parsers);
